@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para meu amor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        /* CONTADOR DE TEMPO */
+        .contador {
+            background: #333;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* PLAYER DE MÚSICA */
+        .music-player {
+            display: flex;
+            align-items: center;
+            background: #D32F2F;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            width: 320px;
+            margin-bottom: 15px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .music-player img {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .music-info {
+            flex: 1;
+        }
+
+        .music-info h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .music-info p {
+            margin: 2px 0;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .play-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* CARROSSEL */
+        .carousel-container {
+            width: 320px;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel img {
+            width: 320px;
+            height: 500px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        /* OPÇÃO 1: REMOVA ESSE CSS SE QUISER QUE OS BOTÕES APAREÇAM */
+        .prev, .next {
+            display: none;
+        }
+        
+        /* OPÇÃO 2: BOTÕES MAIS DISCRETOS (APAGUE A OPÇÃO 1 SE QUISER ISSO) */
+        /* .prev, .next {
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        .prev:hover, .next:hover {
+            background-color: rgba(0, 0, 0, 0.5);
+        } */
+        
+    </style>
+</head>
+<body>
+
+    <!-- CONTADOR -->
+    <div class="contador">
+        <h2>Eu te amo há:</h2>
+        <p id="tempo">Calculando...</p>
+    </div>
+
+    <!-- PLAYER DE MÚSICA -->
+    <div class="music-player">
+        <img src="fotos/tr.jpg" alt="Capa do Álbum">
+        <div class="music-info">
+            <h4>Aliança</h4>
+            <p>Tribalistas</p>
+        </div>
+        <button class="play-btn" onclick="toggleMusic()">▶️</button>
+        <audio id="Tribalistas" src="audio/Alianca.mov"></audio>
+    </div>
+
+    <!-- CARROSSEL -->
+    <div class="carousel-container">
+        <div class="carousel">
+            <img src="fotos/10.jpeg" alt="imagem 10">
+            <img src="fotos/1.jpeg" alt="Imagem 1">
+            <img src="fotos/2.jpeg" alt="Imagem 2">
+            <img src="fotos/3.jpeg" alt="Imagem 3">
+            <img src="fotos/4.jpeg" alt="Imagem 4">
+            <img src="fotos/5.jpeg" alt="Imagem 5">
+            <img src="fotos/6.jpeg" alt="imagem 6">
+            <img src="fotos/7.jpeg" alt="imagem 7">
+            <img src="fotos/8.jpeg" alt="imagem 8">
+            <img src="fotos/9.jpeg" alt="imagem 9">
+        </div>
+    </div>
+
+    <script>
+        // CONTADOR DE TEMPO
+        function atualizarContador() {
+            const dataInicial = new Date("2024-06-29T20:00:00");
+            const agora = new Date();
+            
+            let diferenca = Math.floor((agora - dataInicial) / 1000);
+            
+            let anos = Math.floor(diferenca / (60 * 60 * 24 * 365));
+            let dias = Math.floor((diferenca % (60 * 60 * 24 * 365)) / (60 * 60 * 24));
+            let horas = Math.floor((diferenca % (60 * 60 * 24)) / (60 * 60));
+            let minutos = Math.floor((diferenca % (60 * 60)) / 60);
+            let segundos = diferenca % 60;
+
+            document.getElementById("tempo").textContent = 
+                `${anos} anos, ${dias} dias, ${horas}h ${minutos}m ${segundos}s`;
+        }
+
+        setInterval(atualizarContador, 1000);
+
+        // PLAYER DE MÚSICA
+        let audio = document.getElementById("Tribalistas"); 
+        let playBtn = document.querySelector(".play-btn");
+
+        function toggleMusic() {
+            if (audio.paused) {  
+                audio.play()
+                    .then(() => {
+                        playBtn.textContent = "⏸️";
+                    })
+                    .catch(error => {
+                        console.log("Erro ao tentar reproduzir o áudio:", error);
+                    });
+            } else {
+                audio.pause();
+                playBtn.textContent = "▶️";
+            }
+        }
+
+        // CARROSSEL AUTOMÁTICO (AGORA A CADA 2,5 SEGUNDOS)
+        const carrossel = document.querySelector('.carousel');
+        let indiceAtual = 0;
+
+        setInterval(() => {
+            indiceAtual = (indiceAtual + 1) % document.querySelectorAll('.carousel img').length;
+            carrossel.style.transform = `translateX(${-indiceAtual * 320}px)`;
+        }, 2500); 
+    </script>
+
+</body>
+</html>
